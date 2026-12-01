@@ -1,0 +1,17 @@
+{
+  "name": "portfolio-server",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Contact form API for the portfolio: Express + SQLite (node:sqlite, no native build step).",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "dev": "node --watch --env-file-if-exists=.env src/index.js",
+    "start": "node --env-file-if-exists=.env src/index.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0"
+  }
+}

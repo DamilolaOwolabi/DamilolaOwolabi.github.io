@@ -264,6 +264,8 @@ exclude:
   - gems/
   - migrations/
   - vendor
+  # Source for the React preview at /new/ (built output is committed in new/)
+  - site-v2/
   # Development-only files that shouldn't be published
   - test/
   - requirements.txt
@@ -345,7 +347,8 @@ jekyll-minifier:
   # breaking every spacing/positioning utility (e.g. .fixed-top -> broken navbar). Disable it.
   compress_css: false
   # JS minification is delegated to jekyll-terser (compress_javascript above is false).
-  exclude: ["robots.txt"]
+  # new/* is the prebuilt React preview (site-v2/); it ships already minified.
+  exclude: ["robots.txt", "new/*"]
 
 # -----------------------------------------------------------------------------
 # Terser

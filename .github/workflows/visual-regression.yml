@@ -40,7 +40,8 @@ jobs:
     # A site created from the template has its own content, so the diff would
     # be meaningless there.
     if: github.repository == 'alshedivat/al-folio'
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest moved to 26.04, which has no Ruby 3.3.5 build for setup-ruby.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - name: Checkout candidate 🛎️

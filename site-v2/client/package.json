@@ -8,7 +8,11 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "build:pages": "VITE_PREVIEW=1 vite build --base /new/ --outDir ../../new --emptyOutDir"
+    "build:pages": "npm run gen && VITE_PREVIEW=1 vite build --outDir ../../v2 --emptyOutDir && node scripts/route-pages.mjs ../../v2",
+    "gen": "node scripts/gen-content.mjs",
+    "predev": "npm run gen",
+    "prebuild": "npm run gen",
+    "postbuild": "node scripts/route-pages.mjs dist"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -37,10 +41,12 @@
     "@types/d3-path": "^3.1.1",
     "@types/d3-scale": "^4.0.9",
     "@types/d3-shape": "^3.2.0",
+    "@types/js-yaml": "^4.0.9",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
+    "js-yaml": "^5.5.0",
     "oxlint": "^1.94.0",
     "typescript": "~7.0.2",
     "vite": "^8.4.0"

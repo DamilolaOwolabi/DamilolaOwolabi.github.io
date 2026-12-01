@@ -12,6 +12,7 @@ assets/img/**/*.html
 _data/ercot*.json
 # Generated data for interactive project apps (compact on purpose)
 assets/data/**/*.json
-# React preview: source has its own formatting, new/ is build output
+# React site: source has its own formatting, v2/ is build output, new/ redirects to it
 site-v2/**
+v2/**
 new/**

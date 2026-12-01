@@ -1,3 +1,5 @@
+import { routes } from "@/lib/routes";
+
 /**
  * Single source of truth for everything the site says about Dammy.
  * Edit this file to change copy, projects, or links; every section and the
@@ -6,14 +8,14 @@
  */
 
 export const profile = {
-  name: "Damilola Owolabi",
+  name: "Oluwadamilola Owolabi",
+  nickname: "Dammy",
   fullName: "Oluwadamilola (Dammy) Owolabi",
   role: "Electrical engineer and data scientist",
   location: "Katy, Texas",
   intro:
     "I design medium- and low-voltage distribution systems for utilities, and I build models from the data those systems produce.",
-  status:
-    "Open to grid analytics, energy data science, and data science roles in energy, utilities, and infrastructure.",
+  status: "Open to electrical engineering and data science work.",
   email: "owolabidamilola2014@gmail.com",
   links: {
     github: "https://github.com/DamilolaOwolabi",
@@ -130,6 +132,7 @@ export interface Project {
   domains: Domain[];
   tech: Tech[];
   metrics?: Metric[];
+  /** v2 page for the project (see lib/routes.ts). */
   href: string;
   featured?: boolean;
 }
@@ -139,9 +142,6 @@ const lang = (name: string): Tech => ({ name, kind: "language" });
 const plat = (name: string): Tech => ({ name, kind: "platform" });
 const method = (name: string): Tech => ({ name, kind: "method" });
 
-// The preview is served from the same domain as the main site, so project
-// links are root-relative and open the existing Jekyll write-ups.
-const SITE = "";
 
 export const projects: Project[] = [
   {
@@ -156,7 +156,7 @@ export const projects: Project[] = [
       { value: 17181, label: "scenarios simulated" },
       { value: 34.3, decimals: 1, suffix: "%", label: "less mismatch" },
     ],
-    href: `${SITE}/projects/Wind_Energy_MARL/`,
+    href: routes.project("Wind_Energy_MARL"),
     featured: true,
   },
   {
@@ -167,7 +167,7 @@ export const projects: Project[] = [
     domains: ["Power systems", "Data engineering", "Visualization"],
     tech: [lang("Python"), plat("GitHub Actions")],
     metrics: [{ value: 15, suffix: " min", label: "settlement interval" }],
-    href: `${SITE}/grid/`,
+    href: routes.grid(),
   },
   {
     id: "eshop",
@@ -186,7 +186,7 @@ export const projects: Project[] = [
       { value: 0.8, decimals: 2, label: "AUC on 4,425 held-out games" },
       { value: 410, label: "of 728 sequels caught" },
     ],
-    href: `${SITE}/projects/Nintendo_eShop_Analytics/`,
+    href: routes.project("Nintendo_eShop_Analytics"),
   },
   {
     id: "fault-calc",
@@ -195,7 +195,7 @@ export const projects: Project[] = [
       "Enter single or three phase, kW, power factor, spare capacity, and %Z. It picks the standard ANSI/IEEE kVA, full-load current, and bolted fault current bound.",
     domains: ["Power systems", "Web apps"],
     tech: [method("Fault analysis"), method("Transformer sizing")],
-    href: `${SITE}/tools/`,
+    href: routes.tools(),
   },
   {
     id: "cotton-drone",
@@ -210,7 +210,7 @@ export const projects: Project[] = [
       plat("Google Cloud Storage"),
     ],
     metrics: [{ value: 400, prefix: "$", label: "sensor budget, excluding drone" }],
-    href: `${SITE}/projects/Cotton_Drone_Analysis/`,
+    href: routes.project("Cotton_Drone_Analysis"),
   },
   {
     id: "gamerpedia",
@@ -220,7 +220,7 @@ export const projects: Project[] = [
     domains: ["Web apps", "Data engineering"],
     tech: [lang("Python"), lang("SQL"), plat("Django"), plat("MySQL"), plat("OpenAI API")],
     metrics: [{ value: 1.17, decimals: 2, suffix: "M", label: "rows in MySQL" }],
-    href: `${SITE}/projects/DS_7330_Term_Project/`,
+    href: routes.project("DS_7330_Term_Project"),
   },
   {
     id: "ml-explainers",
@@ -229,7 +229,7 @@ export const projects: Project[] = [
       "In-browser explainers for regularization, decision thresholds, imputation, k-means, kernel SVMs, gradient descent, optimizers, and convolution filters.",
     domains: ["Machine learning", "Visualization", "Web apps"],
     tech: [lang("JavaScript"), lang("Python")],
-    href: `${SITE}/projects/`,
+    href: routes.projects("ml-lab"),
   },
   {
     id: "frito-lay",
@@ -239,7 +239,7 @@ export const projects: Project[] = [
     domains: ["Machine learning", "Statistics"],
     tech: [lang("R"), method("Naive Bayes"), method("KNN")],
     metrics: [{ value: 870, label: "employees modelled" }],
-    href: `${SITE}/projects/DS6306_Project_2/`,
+    href: routes.project("DS6306_Project_2"),
   },
   {
     id: "ames",
@@ -248,7 +248,7 @@ export const projects: Project[] = [
     domains: ["Statistics", "Visualization"],
     tech: [lang("R"), lang("SAS"), plat("Shiny"), method("Regression")],
     metrics: [{ value: 0.748, decimals: 3, label: "adjusted R²" }],
-    href: `${SITE}/projects/DS6371_Final_Project/`,
+    href: routes.project("DS6371_Final_Project"),
   },
   {
     id: "craft-beer",
@@ -258,7 +258,7 @@ export const projects: Project[] = [
     domains: ["Statistics", "Machine learning"],
     tech: [lang("R"), method("KNN")],
     metrics: [{ value: 86, suffix: "%", label: "classification accuracy" }],
-    href: `${SITE}/projects/DS6306_Project_1/`,
+    href: routes.project("DS6306_Project_1"),
   },
 ];
 

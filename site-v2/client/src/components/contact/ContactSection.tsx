@@ -59,7 +59,7 @@ export function ContactSection() {
   return (
     <Section
       id="contact"
-      lede="Hiring for grid analytics or energy data work, or want to talk about a project? Send a note and it lands in my inbox."
+      lede="Have electrical engineering or data science work in mind, or want to talk about a project? Send a note and it lands in my inbox."
       title="Contact"
     >
       <div className="grid gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:gap-16">

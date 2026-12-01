@@ -138,10 +138,8 @@ export function ProjectCard({ project }: { project: Project }) {
         <a
           className="text-sm font-semibold underline decoration-border decoration-2 underline-offset-4 transition-colors hover:decoration-phase-c focus-visible:decoration-phase-c"
           href={project.href}
-          rel="noreferrer"
-          target="_blank"
         >
-          Read the write-up<span className="sr-only">: {project.title}</span>
+          Open project<span className="sr-only">: {project.title}</span>
         </a>
       </div>
     </motion.article>

@@ -52,7 +52,8 @@ export function Hero() {
       id="top"
       ref={root}
     >
-      <h1 className="display text-[clamp(3.4rem,13.5vw,10.5rem)]">
+      {/* "Oluwadamilola" is ~8.8em wide in expanded Archivo; 8.2vw (max 7rem) keeps it on one line from 320px phones to wide screens. */}
+      <h1 className="display text-[clamp(1.9rem,8.2vw,7rem)] whitespace-nowrap">
         {/* overflow-clip on each line hides letters until they rise into place */}
         <span className="hero-name-line block overflow-clip pb-[0.06em]">{first}</span>
         <span className="hero-name-line block overflow-clip pb-[0.06em]">{rest.join(" ")}</span>
@@ -61,7 +62,7 @@ export function Hero() {
       <div className="mt-8 grid gap-8 md:mt-12 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:gap-16">
         <div>
           <p className="hero-fade text-lg font-semibold md:text-xl">
-            {profile.role}, {profile.location}
+            {profile.nickname} to most people. {profile.role}, {profile.location}.
           </p>
           <p className="hero-fade prose-serif mt-3 max-w-[38ch] text-xl text-muted-foreground md:text-2xl">
             {profile.intro}

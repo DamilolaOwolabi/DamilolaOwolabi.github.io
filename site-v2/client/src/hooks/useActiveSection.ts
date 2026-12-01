@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
  * viewport, so the navbar can highlight it.
  */
 export function useActiveSection(ids: string[]) {
-  const [active, setActive] = useState(ids[0]);
+  const [active, setActive] = useState<string>(ids[0] ?? "");
 
   useEffect(() => {
     const visible = new Map<string, number>();

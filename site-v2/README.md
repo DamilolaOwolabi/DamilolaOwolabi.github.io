@@ -1,23 +1,40 @@
-# Damilola Owolabi: portfolio
+# Oluwadamilola (Dammy) Owolabi: portfolio v2
 
-> **In this repo:** this folder is the source for the preview at
-> [damilolaowolabi.github.io/new/](https://damilolaowolabi.github.io/new/). Jekyll ignores it (`site-v2/` is in `_config.yml`'s
-> `exclude`). The built files are committed in `/new/` at the repo root and deployed as-is by the normal Pages workflow.
+> **In this repo:** this folder is the source for [damilolaowolabi.github.io/v2/](https://damilolaowolabi.github.io/v2/).
+> Jekyll ignores it (`site-v2/` is in `_config.yml`'s `exclude`). The built files are committed in `/v2/` at the repo root
+> and deployed as-is by the normal Pages workflow. The old `/new/` address redirects to `/v2/`.
 >
-> **To update the preview** after editing anything in `site-v2/client/src`:
+> **To update v2** after editing anything in `site-v2/client/src`:
 >
 > ```bash
 > cd site-v2/client
 > npm ci
-> npm run build:pages   # rebuilds ../../new with base /new/ and the contact form in "email me" mode
+> npm run build:pages   # rebuilds ../../v2 (base /v2/, contact form in "email me" mode)
 > ```
 >
-> Then commit both `site-v2/` and `new/`. Bundles are named `*.min.js` so the site's `jekyll-terser` plugin skips them,
-> and `new/*` is excluded from `jekyll-minifier`, so the build ships byte-for-byte.
+> Then commit both `site-v2/` and `v2/`. Bundles are named `*.min.js` so the site's `jekyll-terser` plugin skips them,
+> and `v2/*` is excluded from `jekyll-minifier`, so the build ships byte-for-byte.
 
-A rebuild of [damilolaowolabi.github.io](https://damilolaowolabi.github.io/) with React, Vite, and Tailwind CSS v4, plus a small Express + SQLite API that stores contact form messages.
+## How project pages work
 
-The hero draws my career as a one-line distribution feeder. Each role or degree is a tap with a transformer symbol, and the colours come from the phase colours used on one-line diagrams.
+Project write-ups live in one place: `/_projects/*.md` in the Jekyll site. v2 does not copy them.
+
+- **At build time**, `scripts/gen-content.mjs` reads the front matter of every project (title, description, cover image,
+  tools, series) into `src/data/projectIndex.generated.json`. It also copies the CSS for the interactive widgets out of
+  `/_sass/_custom.scss` into `src/styles/legacy.generated.css`. Both files are generated; don't edit them.
+- **`scripts/route-pages.mjs`** gives every route its own folder with an `index.html` (`/v2/projects/<name>/`,
+  `/v2/projects/`, `/v2/grid/`, `/v2/tools/`), so each URL works on reload and when shared.
+- **At runtime**, `src/pages/ProjectPage.tsx` fetches the page Jekyll already built (e.g. `/projects/Wind_Energy_MARL/`),
+  takes its `<article>`, and renders it in the v2 design. It then re-runs the write-up's own scripts, so the eShop
+  explorer, the DS 7333 labs, the grid dashboard and the calculator all work. Links to other projects are rewritten to
+  their v2 pages.
+
+So **to edit a project, edit `/_projects/<name>.md` as usual.** After the next deploy, both sites show the change. Only
+re-run `npm run build:pages` when you add or rename a project, or change its title, description, cover or tools,
+because those come from the build-time index.
+
+In `npm run dev`, Vite proxies `/projects`, `/grid`, `/tools` and `/assets` to the live site, so project pages show
+the published write-ups. Open http://localhost:5173/v2/.
 
 ## Stack
 
@@ -52,7 +69,7 @@ cp server/.env.example server/.env
 npm run dev
 ```
 
-Open http://localhost:5173. Vite forwards `/api/*` to the API, so the contact form works with no extra setup.
+Open http://localhost:5173/v2/. Vite forwards `/api/*` to the API, so the contact form works with no extra setup.
 
 Other commands:
 
@@ -92,7 +109,8 @@ Spam protection: a hidden honeypot field (bots fill it, and the message is silen
 - Start command: `npm start`
 - Env vars: `ADMIN_TOKEN`, and `DB_PATH` pointing at a **persistent disk** (for example `/var/data/messages.db`). Without a persistent disk the database resets on every deploy.
 
-The API serves the built site and the API from the same origin.
+The API serves the built site and the API from the same origin. Project pages load their write-ups from the Jekyll
+site, so they only work when v2 is served from the same domain as that site (Option B).
 
 **Option B: keep GitHub Pages for the site.** GitHub Pages can't run a server, so host only `server/` on a Node host and:
 

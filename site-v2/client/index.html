@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Damilola Owolabi | Electrical engineer and data scientist</title>
+    <title>Oluwadamilola (Dammy) Owolabi | Electrical engineer and data scientist</title>
     <meta
       name="description"
       content="Electrical engineer and data scientist in Katy, Texas. Distribution design for utilities, plus machine learning and analytics on grid and energy data."
@@ -15,7 +15,11 @@
         try {
           var t = localStorage.getItem("dammy-theme");
           if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-          if (t === "dark") document.documentElement.classList.add("dark");
+          if (t === "dark") {
+            document.documentElement.classList.add("dark");
+            // The project widgets from the main site key off data-theme.
+            document.documentElement.setAttribute("data-theme", "dark");
+          }
         } catch (e) {}
       })();
     </script>

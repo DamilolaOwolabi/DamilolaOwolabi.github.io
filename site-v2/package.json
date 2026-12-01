@@ -1,0 +1,17 @@
+{
+  "name": "damilola-owolabi-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Portfolio site (React + Vite + Tailwind) with an Express + SQLite contact API.",
+  "scripts": {
+    "setup": "npm install && npm --prefix client install && npm --prefix server install",
+    "dev": "concurrently -n api,web -c blue,red \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server start",
+    "test": "npm --prefix server test",
+    "build:pages": "npm --prefix client run build:pages"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

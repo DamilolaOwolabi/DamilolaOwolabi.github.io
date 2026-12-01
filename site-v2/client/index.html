@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Damilola Owolabi | Electrical engineer and data scientist</title>
+    <meta
+      name="description"
+      content="Electrical engineer and data scientist in Katy, Texas. Distribution design for utilities, plus machine learning and analytics on grid and energy data."
+    />
+    <!-- Set the theme class before first paint so there is no light flash in dark mode. -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("dammy-theme");
+          if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          if (t === "dark") document.documentElement.classList.add("dark");
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

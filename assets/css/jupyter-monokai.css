@@ -168,6 +168,16 @@ div#notebook {
   }
 }
 
+.fa {
+  display: inline-block;
+  font:
+    normal normal normal 10pt/1 "FontAwesome",
+    sans-serif;
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
 .dropdown-menu {
   font-family: sans-serif;
   font-size: 13pt;
@@ -598,7 +608,7 @@ input.raw_input {
   box-shadow: none;
 }
 
-
+audio,
 video {
   display: inline;
   vertical-align: middle;

@@ -44,7 +44,8 @@ jobs:
     # style contract, demo content). It must not run on sites created from the
     # template, where local _layouts/_includes/_sass overrides are supported.
     if: github.repository == 'alshedivat/al-folio'
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest moved to 26.04, which has no Ruby 3.3.5 build for setup-ruby.
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout 🛎️
         uses: actions/checkout@v7
